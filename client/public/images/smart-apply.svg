@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#0A0A0C"/>
+  <rect x="32" y="28" width="1136" height="694" rx="10" fill="#111115" stroke="#292930" stroke-width="2"/>
+  <line x1="32" y1="88" x2="1168" y2="88" stroke="#232329" stroke-width="2"/>
+  <text x="64" y="64" fill="#EDEDED" font-family="monospace" font-size="18" font-weight="600">SMARTAPPLY AI ASSISTANT // CHROME MANIFEST V3 EXTENSION</text>
+  <text x="920" y="64" fill="#8F8F8F" font-family="monospace" font-size="15">GEMINI AI · SINGLE-DISPATCH LOCK</text>
+
+  <!-- Extension Popup Panel -->
+  <rect x="64" y="124" width="430" height="560" rx="10" fill="#0D0D11" stroke="#34343D"/>
+  <text x="94" y="166" fill="#EDEDED" font-family="monospace" font-size="15" font-weight="700">EXTENSION POPUP · MV3 SERVICE WORKER</text>
+  <line x1="94" y1="184" x2="464" y2="184" stroke="#24242C"/>
+
+  <rect x="94" y="208" width="370" height="84" rx="6" fill="#16161C" stroke="#2D2D36"/>
+  <text x="114" y="238" fill="#8F8F8F" font-family="monospace" font-size="12">CANDIDATE PROFILE DICTIONARY</text>
+  <text x="114" y="268" fill="#EDEDED" font-family="sans-serif" font-size="17" font-weight="600">Full-Stack / Android Engineer · JSON</text>
+
+  <rect x="94" y="310" width="370" height="84" rx="6" fill="#16161C" stroke="#2D2D36"/>
+  <text x="114" y="340" fill="#8F8F8F" font-family="monospace" font-size="12">SALARY &amp; KEYWORD GUARDRAILS</text>
+  <text x="114" y="370" fill="#EDEDED" font-family="monospace" font-size="15">MIN FLOOR + REQUIRED STACK MATCH</text>
+
+  <rect x="94" y="412" width="370" height="84" rx="6" fill="#16161C" stroke="#2D2D36"/>
+  <text x="114" y="442" fill="#8F8F8F" font-family="monospace" font-size="12">TAB CONCURRENCY MUTEX</text>
+  <text x="114" y="472" fill="#EDEDED" font-family="monospace" font-size="15">SINGLE-DISPATCH · 0 DUPLICATE TABS</text>
+
+  <rect x="94" y="596" width="370" height="54" rx="6" fill="#EDEDED"/>
+  <text x="154" y="629" fill="#0A0A0C" font-family="monospace" font-size="15" font-weight="700">QUEUE SESSION ACTIVE · 12/15</text>
+
+  <!-- Gemini Screening Resolver Log -->
+  <rect x="526" y="124" width="610" height="560" rx="10" fill="#0D0D11" stroke="#25252D"/>
+  <text x="558" y="166" fill="#EDEDED" font-family="monospace" font-size="15">GEMINI AI FORM &amp; SCREENING FIELD RESOLVER</text>
+  <line x1="558" y1="184" x2="1104" y2="184" stroke="#24242C"/>
+
+  <rect x="558" y="212" width="546" height="130" rx="6" fill="#14141A" stroke="#2C2C35"/>
+  <text x="582" y="244" fill="#8F8F8F" font-family="monospace" font-size="13">DETECTED FIELD: RADIO / SELECT / NUMBER</text>
+  <text x="582" y="276" fill="#EDEDED" font-family="sans-serif" font-size="17">"Years of production experience with React &amp; TypeScript?"</text>
+  <text x="582" y="314" fill="#CFCFCF" font-family="monospace" font-size="14">→ RESOLVED FROM PROFILE JSON + GEMINI SCHEMA</text>
+
+  <rect x="558" y="364" width="546" height="130" rx="6" fill="#14141A" stroke="#2C2C35"/>
+  <text x="582" y="396" fill="#8F8F8F" font-family="monospace" font-size="13">HUMAN SENTINEL &amp; VELOCITY PACING</text>
+  <text x="582" y="428" fill="#EDEDED" font-family="sans-serif" font-size="17">Pauses with audio chime whenever manual review is required</text>
+  <text x="582" y="466" fill="#CFCFCF" font-family="monospace" font-size="14">→ AUTO-ADVANCES QUEUE &amp; CLOSES STALE PORTAL TABS</text>
+
+  <rect x="558" y="516" width="546" height="134" rx="6" fill="#121217" stroke="#24242C"/>
+  <text x="582" y="554" fill="#EDEDED" font-family="monospace" font-size="14">LOCAL SANDBOX TEST HARNESS INCLUDED</text>
+  <text x="582" y="586" fill="#8F8F8F" font-family="monospace" font-size="13">Tests multi-step form wizards offline before live usage</text>
+  <text x="582" y="622" fill="#8F8F8F" font-family="monospace" font-size="13">REPO: GITHUB.COM/YTTERSTICK/INDEED-SMART-APPLY</text>
+</svg>

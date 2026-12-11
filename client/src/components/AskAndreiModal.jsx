@@ -6,23 +6,23 @@ const PRESET_PROMPTS = [
     {
         id: 'summary',
         label: 'Summarize Andrei in 20s',
-        question: 'Summarize Andrei Dilag in 20 seconds for a technical recruiter.',
+        question: 'Summarize Andrei Dilag in 20 seconds for a technical recruiter, including his top GitHub systems.',
         fallback:
-            'Andrei Dilag is an IT Faculty Teacher at STI College Fairview (teaching Advanced Database & Network Technology 2 since Aug 2025) and a Full-Stack Engineer in Quezon City, Philippines (UTC+8). He builds production SaaS apps, OpenCV + GenAI assessment tools, and enterprise logistics/payroll systems—combining academic database rigor with fast full-stack execution.'
+            'Andrei Dilag is an IT Faculty Teacher at STI College Fairview (teaching Advanced Database & Network Technology 2) and a Full-Stack & Mobile Engineer in Quezon City (UTC+8). Across 9+ shipped systems—including Evalo (OpenCV OMR), Tactiq Business Suite, AniVerse (1080p HLS + mobile), StarWashPH, Pager’s Coffee Offline POS, and a Godot 4 3D RPG—he pairs database rigor with rapid production delivery.'
     },
     {
         id: 'tagalog',
         label: 'Sino si Andrei? (Tagalog)',
-        question: 'Sino si Andrei Dilag at ano ang mga nagawa niyang system at experience? Sagutin sa Tagalog.',
+        question: 'Sino si Andrei Dilag at ano ang mga nagawa niyang system sa GitHub at experience? Sagutin sa Tagalog.',
         fallback:
-            'Si Andrei Dilag ay isang IT Faculty Teacher sa STI College Fairview (nagtuturo ng Advanced Database & Network Technology 2 mula Agosto 2025) at isang Full-Stack Engineer mula Quezon City. Nakagawa na siya ng mga production system tulad ng Evalo (AI exam at OpenCV OMR scanner), Tactiq (multi-tenant business SaaS), AniVerse, StarWashPH, at HR TNA Payroll—at isa rin siyang Codefest Regional Champion at National Finalist.'
+            'Si Andrei Dilag ay isang IT Faculty Teacher sa STI College Fairview (Advanced Database & Network Technology 2) at Full-Stack / Mobile Engineer sa Quezon City. Ilan sa mga ginawa niya sa GitHub ay ang Evalo (AI exam at OpenCV OMR), Tactiq Business Suite, AniVerse, StarWashPH, Pager’s Coffee Offline POS & KDS, Lantern & Leaf (Godot 4 3D RPG), at Codefest Relief Distribution Android app.'
     },
     {
-        id: 'evalo',
-        label: 'How does Evalo OMR work?',
-        question: 'How does Evalo’s OpenCV OMR scanner and 3-strike anti-cheat work?',
+        id: 'github',
+        label: 'Latest GitHub builds?',
+        question: 'What are Andrei’s newest projects on GitHub like Pager’s Coffee House, Lantern & Leaf, and SmartApply?',
         fallback:
-            'Evalo pairs Next.js 14 with a Python FastAPI + OpenCV computer-vision backend. Educators can generate exams via GenAI or manual authoring, enforce 3-strike fullscreen anti-cheat proctoring online, or scan physical bubble sheets where OpenCV applies perspective warp correction, decodes 6-digit Student IDs, and grades answers automatically.'
+            'Recent GitHub builds include Pager’s Coffee House (offline-first Dexie.js Touch POS + Pusher real-time KDS + Neon/Prisma BOM ledger), Lantern & Leaf (a cozy 3D Action-Adventure & Apothecary RPG built in Godot 4 GDScript), SmartApply MV3 (Chrome Manifest V3 + Gemini AI screening resolver), and Capacitor 9 iOS/Android builds for AniVerse.'
     },
     {
         id: 'teaching',
@@ -36,7 +36,7 @@ const PRESET_PROMPTS = [
         label: 'Why hire Andrei?',
         question: 'Why should an engineering team hire Andrei Dilag?',
         fallback:
-            '1. Proven under pressure: Codefest Regional Cluster Champion (1st Place) & 32-Hour National Finalist.\n2. End-to-end ownership: Ships everything from database indexes and FastAPI/Spring Boot APIs to high-craft interactive UIs.\n3. Clear communicator: As an active IT Faculty instructor, he explains complex architecture clearly and elevates teammates.'
+            '1. Proven under pressure: Back-to-back Codefest Regional & Local Champion (6-hour mobile sprint) & 32-Hour National Finalist.\n2. Full-spectrum builder: Ships Next.js/Prisma/FastAPI/Spring Boot SaaS, offline-first POS, Android/Kotlin & Capacitor apps, Chrome MV3 extensions, and Godot 4 3D systems.\n3. Clear communicator: Active IT Faculty instructor who elevates engineering teams.'
     }
 ];
 
@@ -50,54 +50,57 @@ function localFallbackAnswer(raw) {
     const q = raw.toLowerCase();
     const tl = isFilipinoQuery(q);
 
+    if (q.includes('pager') || q.includes('coffee') || q.includes('pos') || q.includes('kds') || q.includes('dexie')) {
+        return tl
+            ? 'Ang Pager’s Coffee House (github.com/YtterStick/pagers-coffee) ay full-stack café POS at dual-station KDS para sa isang café sa Lagro, Quezon City—may Dexie.js offline-first checkout, Pusher real-time barista tickets, BOM milk-swap stock deduction, at Neon PostgreSQL + Prisma.'
+            : 'Pager’s Coffee House (github.com/YtterStick/pagers-coffee) is an offline-first Next.js + Prisma + Neon PostgreSQL café POS & management system featuring Dexie.js IndexedDB queueing, zero-polling Pusher KDS, BOM inventory deductions, PH SC/PWD tax math, and a 05:00 AM PHT shift cutoff.';
+    }
+    if (q.includes('game') || q.includes('godot') || q.includes('lantern') || q.includes('cozy') || q.includes('apothecary') || q.includes('gdscript')) {
+        return tl
+            ? 'Ang Lantern & Leaf (github.com/YtterStick/cozy-game) ay isang Cozy 3D Action-Adventure at Apothecary RPG na ginawa ni Andrei sa Godot 4 (GDScript) na may 3D cauldron brewing, Grimoire symptom diagnosis, overnight shop sales, at Crystal Cavern boss delving.'
+            : 'Lantern & Leaf — Moonlit Apothecary (github.com/YtterStick/cozy-game) is a Cozy 3D Action-Adventure & RPG built in Godot 4 (GDScript) featuring 3D cauldron herb brewing, Grimoire visitor symptom diagnosis, overnight shop counter sales, and Crystal Cavern boss combat.';
+    }
+    if (q.includes('smartapply') || q.includes('indeed') || q.includes('extension') || q.includes('chrome') || q.includes('manifest')) {
+        return tl
+            ? 'Ang SmartApply MV3 (github.com/YtterStick/Indeed-Smart-Apply) ay Chrome Manifest V3 extension na may JSON candidate profile dictionary, salary/keyword filter, single-dispatch tab lock, at Google Gemini AI screening field resolver.'
+            : 'SmartApply MV3 (github.com/YtterStick/Indeed-Smart-Apply) is a Chrome Manifest V3 workflow extension featuring JSON candidate dictionaries, smart salary/keyword filters, single-dispatch tab locking, and Google Gemini AI screening question resolution.';
+    }
+    if (q.includes('distribution') || q.includes('relief') || q.includes('android') || q.includes('kotlin') || q.includes('mobile')) {
+        return tl
+            ? 'Gumagawa rin si Andrei ng Android at cross-platform mobile apps gamit ang Java 17+, Kotlin, Material 3, Flutter, at Capacitor 9—kabilang ang Codefest Relief Distribution System at mobile builds ng AniVerse.'
+            : 'Andrei builds mobile apps with Java 17+, Kotlin, Android Studio (Material 3), Flutter, and Capacitor 9—including his Codefest Relief Distribution System (github.com/YtterStick/distribution-system-codefest) and AniVerse iOS/Android builds.';
+    }
     if (q.includes('evalo') || q.includes('omr') || q.includes('cheat') || q.includes('opencv') || q.includes('exam') || q.includes('quiz')) {
         return tl
-            ? 'Ang Evalo (evalo-edu.vercel.app) ay AI assessment platform na ginawa ni Andrei gamit ang Next.js 14, FastAPI, PostgreSQL, at OpenCV. May 3-strike fullscreen anti-cheat proctoring ito at automatic OpenCV OMR bubble-sheet scanner na nagbabasa ng 6-digit Student ID at nagche-check ng papel na exam.'
-            : PRESET_PROMPTS[2].fallback;
+            ? 'Ang Evalo (evalo-edu.vercel.app) ay AI assessment platform gamit ang Next.js 14, FastAPI, PostgreSQL, at OpenCV—may 3-strike fullscreen anti-cheat proctoring, printable 4-anchor PDF bubble sheets, at automatic OpenCV OMR grading.'
+            : 'Evalo (evalo-edu.vercel.app | github.com/YtterStick/Long-Quiz) pairs Next.js 14 with Python FastAPI + OpenCV to deliver 3-strike anti-cheat proctoring, printable 4-anchor PDF bubble sheets, 6-digit Student ID decoding, and automated OMR grading.';
     }
-    if (q.includes('tactiq') || q.includes('saas') || q.includes('crm') || q.includes('invoice')) {
+    if (q.includes('tactiq') || q.includes('business-suite') || q.includes('saas') || q.includes('crm') || q.includes('invoice') || q.includes('kanban') || q.includes('gantt')) {
         return tl
-            ? 'Ang Tactiq (tactiq-web.onrender.com) ay multi-tenant Next.js at TypeScript business OS na pinagsasama ang client portals, CRM, invoicing (PHP / Asia-Manila), at kumpletong audit trail sa iisang workspace.'
-            : 'Tactiq (tactiq-web.onrender.com) is Andrei’s multi-tenant Next.js & TypeScript business OS uniting isolated client portals, CRM pipelines, PHP/Asia-Manila invoicing, and full action audit trails inside one workspace.';
+            ? 'Ang Tactiq / Business Suite (tactiq-web.onrender.com | github.com/YtterStick/business-suite) ay multi-tenant Next.js 16, React 19, Prisma, at Neon PostgreSQL OS na may Kanban/Gantt projects, CRM deal-to-invoice automation, timesheets, at client portals.'
+            : 'Tactiq / Business Suite (tactiq-web.onrender.com | github.com/YtterStick/business-suite) is a multi-tenant Next.js 16 + React 19 + Prisma + PostgreSQL OS uniting Kanban/Gantt workspaces, CRM deal-to-project-to-invoice automation, Approvals Central, and isolated client portals.';
     }
-    if (q.includes('starwash') || q.includes('laundry') || q.includes('spring') || q.includes('java')) {
+    if (q.includes('starwash') || q.includes('laundry') || q.includes('spring')) {
         return tl
-            ? 'Ang StarWashPH (starwashph.com) ay multi-branch laundry logistics at customer order tracking system na ginawa gamit ang Java Spring Boot, MongoDB, at React—nakabawas ito ng 40% sa manual admin work.'
-            : 'StarWashPH (starwashph.com) is a Java Spring Boot, MongoDB, and React multi-branch laundry logistics platform that reduced manual administrative friction by 40% while adding live customer order tracking.';
+            ? 'Ang StarWashPH (starwashph.com) ay multi-branch laundry logistics platform sa Java Spring Boot, MongoDB, at React na nakabawas ng 40% sa manual admin work.'
+            : 'StarWashPH (starwashph.com | github.com/YtterStick/thesis) is a Java Spring Boot, MongoDB, and React multi-branch laundry logistics platform that reduced manual administrative friction by 40%.';
     }
-    if (q.includes('payroll') || q.includes('hr') || q.includes('php') || q.includes('mysql') || q.includes('sweldo')) {
+    if (q.includes('aniverse') || q.includes('anime') || q.includes('cloudflare') || q.includes('vidstack')) {
         return tl
-            ? 'Ang HR TNA Payroll ay PHP at MySQL payroll system na nag-o-automate ng time-and-attendance, overtime, buwis at statutory deductions, pati role-based audit logs.'
-            : 'HR TNA Payroll is an enterprise PHP + MySQL time-and-attendance payroll engine automating statutory deductions, tax tables, overtime computation, and role-based compliance audit logs.';
+            ? 'Ang AniVerse (anime-verse-ytter.pages.dev | github.com/YtterStick/AnimeVerse) ay React 19 + TypeScript anime streaming app na may 1080p HLS SUB/DUB switching, Supabase watch-history sync, at Capacitor 9 Android/iOS builds.'
+            : 'AniVerse (anime-verse-ytter.pages.dev | github.com/YtterStick/AnimeVerse) is a React 19 + TypeScript + Express streaming app on Cloudflare Pages with Vidstack 1080p HLS SUB/DUB playback, Jikan + AniList failover, Supabase sync, and Capacitor 9 iOS/Android builds.';
     }
-    if (q.includes('aniverse') || q.includes('anime') || q.includes('cloudflare')) {
+    if (q.includes('sti') || q.includes('teach') || q.includes('faculty') || q.includes('turo') || q.includes('network') || q.includes('database')) {
         return tl
-            ? 'Ang AniVerse (anime-verse-ytter.pages.dev) ay dark-mode anime discovery at streaming web app na naka-deploy sa Cloudflare Pages na may instant search at watchlist sync.'
-            : 'AniVerse (anime-verse-ytter.pages.dev) is an edge-deployed dark-mode streaming & discovery web app on Cloudflare Pages featuring instant search filtering and persistent watchlist/episode sync.';
-    }
-    if (q.includes('sti') || q.includes('teach') || q.includes('faculty') || q.includes('professor') || q.includes('turo') || q.includes('network') || q.includes('database')) {
-        return tl
-            ? 'Sa STI College Fairview (mula Agosto 2025 hanggang ngayon), nagtuturo si Andrei ng Advanced Database Systems at Network Technology 2—tinuturuan niya ang mga estudyante sa SQL indexing, database normalization, networking, at full-stack capstone systems.'
+            ? 'Sa STI College Fairview (Agosto 2025 – ngayon), nagtuturo si Andrei ng Advanced Database Systems at Network Technology 2—mula SQL indexing at normalization hanggang networking at capstone systems.'
             : PRESET_PROMPTS[3].fallback;
     }
-    if (q.includes('award') || q.includes('champion') || q.includes('codefest') || q.includes('sap') || q.includes('cert') || q.includes('parangal')) {
-        return tl
-            ? 'Si Andrei ay STI Tagisan ng Talino Codefest Cluster Champion (1st Place Regional), 32-Hour App Challenge National Finalist, Campus Coding Champ honoree, at may SAP S/4HANA Certification.'
-            : 'Andrei is a STI Tagisan ng Talino Codefest Cluster Champion (1st Place Regional), 32-Hour App Challenge National Finalist, Campus Coding Champ honoree, and holds SAP S/4HANA Certification.';
-    }
-    if (q.includes('contact') || q.includes('email') || q.includes('hire') || q.includes('available') || q.includes('location') || q.includes('where') || q.includes('saan') || q.includes('makipag') || q.includes('kausap')) {
-        return tl
-            ? 'Nasa Quezon City, Metro Manila (UTC+8) si Andrei at bukas siya para sa mga full-stack/AI engineering roles, freelance, o consulting. Pwede siyang i-email direkta sa andreidilag12@gmail.com o i-click ang "Send direct message instead →" sa ibaba.'
-            : 'Andrei is based in Quezon City, Metro Manila (UTC+8) and is open for full-stack/AI engineering roles, freelance builds, and consulting. Reach him directly at andreidilag12@gmail.com or click "Send direct message instead →" below.';
-    }
-    if (q.includes('stack') || q.includes('skill') || q.includes('language') || q.includes('tech') || q.includes('gamit') || q.includes('alam') || q.includes('marunong')) {
-        return tl
-            ? 'Gumagamit si Andrei ng Next.js 14, React, TypeScript, Tailwind CSS, Python FastAPI, Java Spring Boot, PHP, OpenCV, GenAI/LLMs, n8n, at databases gaya ng PostgreSQL, MySQL, MongoDB, pati Cloudflare Pages at SAP S/4HANA.'
-            : 'Frontend & SaaS: Next.js 14, React, TypeScript, Tailwind CSS, GSAP & Framer Motion.\nBackend & AI: Python FastAPI, Java Spring Boot, PHP, OpenCV OMR, GenAI / LLM pipelines, n8n & Copilot Studio.\nDatabases & Ops: PostgreSQL, MySQL, MongoDB, Cloudflare Pages, Docker, and SAP S/4HANA.';
+    if (q.includes('git') || q.includes('repo')) {
+        return tl ? PRESET_PROMPTS[1].fallback : PRESET_PROMPTS[2].fallback;
     }
 
     return tl
-        ? `${PRESET_PROMPTS[1].fallback}\n\nPara sa karagdagang tanong o proyekto, mag-email lang sa andreidilag12@gmail.com.`
+        ? `${PRESET_PROMPTS[1].fallback}\n\nPara sa proyekto o role, mag-email sa andreidilag12@gmail.com.`
         : `${PRESET_PROMPTS[0].fallback}\n\nFor custom project details or role discussions, email andreidilag12@gmail.com directly.`;
 }
 
@@ -112,8 +115,7 @@ const AskAndreiModal = ({ open, onClose, onOpenInquiry }) => {
     const abortRef = useRef(null);
 
     useEffect(() => {
-        if (!open) return;
-        if (loading) return;
+        if (!open || loading) return;
         clearInterval(timerRef.current);
         let idx = 0;
         setTyped('');

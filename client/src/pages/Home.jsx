@@ -612,7 +612,7 @@ const Home = () => {
                         >
                             <img src={proj.image} alt="" />
                             <div className="more-float-meta">
-                                <span>0{idx + 4} — {proj.title}</span>
+                                <span>{String(idx + 4).padStart(2, '0')} — {proj.title}</span>
                                 <span>{proj.category}</span>
                             </div>
                         </div>
@@ -684,7 +684,7 @@ const Home = () => {
             <section className="work" id="work">
                 <div className="sec-head">
                     <p className="cryst-label">(02) Selected work</p>
-                    <p className="cryst-label dim">3 featured — 2 more below</p>
+                    <p className="cryst-label dim">{flagshipProjects.length} featured — {moreProjects.length} more below</p>
                 </div>
 
                 {flagshipProjects.map((project, idx) => (
@@ -766,12 +766,12 @@ const Home = () => {
                                     onFocus={() => setHoveredMore(proj)}
                                     onBlur={() => setHoveredMore(null)}
                                 >
-                                    <span className="m-n">0{idx + 4}</span>
+                                    <span className="m-n">{String(idx + 4).padStart(2, '0')}</span>
                                     <img src={proj.image} alt="" loading="lazy" className="m-thumb" />
                                     <span className="m-t">{proj.title}</span>
                                     <span className="m-d">{proj.valueProp}</span>
                                     <span className="m-a" aria-hidden="true">
-                                        {proj.isPrivate ? 'Case study' : '↗'}
+                                        {proj.isPrivate ? 'Case study' : proj.liveLink && proj.liveLink !== '#' ? '↗' : 'GitHub ↗'}
                                     </span>
                                 </button>
                             </li>
@@ -811,27 +811,31 @@ const Home = () => {
                             </div>
                             <div>
                                 <dt>Industry Role</dt>
-                                <dd>Software Developer — 3 AM Digital Media / NLP Services (Jan – May 2026)</dd>
+                                <dd>Software Developer (NLP / AI) — 3 AM Digital Media (Jan – May 2026)</dd>
                             </div>
                             <div>
                                 <dt>Earlier Role</dt>
-                                <dd>MIS Student Assistant — STI College Fairview (Jan – Dec 2024)</dd>
+                                <dd>MIS Student Assistant &amp; BSIT — STI College Fairview (2022 – 2026)</dd>
                             </div>
                             <div>
                                 <dt>Languages</dt>
-                                <dd>TypeScript, JavaScript, Python, Java, SQL, PHP, C#</dd>
+                                <dd>TypeScript, JavaScript, Java, Python, Kotlin, SQL, PHP, C#, GDScript</dd>
                             </div>
                             <div>
-                                <dt>Stack &amp; AI</dt>
-                                <dd>Next.js 14, React, FastAPI, Spring Boot, OpenCV, LLMs, n8n, Copilot Studio</dd>
+                                <dt>Web, Mobile &amp; 3D</dt>
+                                <dd>Next.js 16, React 19, Spring Boot, FastAPI, Node/Express, Android/Kotlin, Flutter, Capacitor 9, Godot 4</dd>
+                            </div>
+                            <div>
+                                <dt>AI &amp; Agents</dt>
+                                <dd>GenAI / LLMs, OpenCV OMR, Semantic Routing, n8n, Copilot Studio, Agent 365, AWS Bedrock Agentcore</dd>
                             </div>
                             <div>
                                 <dt>Data &amp; Cloud</dt>
-                                <dd>PostgreSQL, MySQL, MongoDB, Cloudflare Pages, Docker, SAP S/4HANA</dd>
+                                <dd>PostgreSQL (Neon / Supabase), Prisma, MongoDB, MySQL, Dexie IndexedDB, Pusher, Cloudflare Pages/Workers, Docker, SAP S/4HANA</dd>
                             </div>
                             <div>
                                 <dt>Distinctions</dt>
-                                <dd>Codefest National Entrant, Cluster Champion &amp; Local Champion</dd>
+                                <dd>Back-to-Back Codefest Cluster &amp; Local Champion (6h Sprint) · 32h National Finalist</dd>
                             </div>
                         </dl>
 
@@ -1096,7 +1100,7 @@ const Home = () => {
                                         <p className="text-sm text-[#8f8f8f] mt-1">{selectedProject.subtitle}</p>
                                     )}
                                 </div>
-                                <div className="flex flex-wrap gap-3">
+                                <div className="flex flex-wrap items-center gap-3">
                                     {selectedProject.liveLink && selectedProject.liveLink !== '#' && !selectedProject.isPrivate ? (
                                         <a
                                             href={selectedProject.liveLink}
@@ -1106,9 +1110,9 @@ const Home = () => {
                                         >
                                             Open live app ↗
                                         </a>
-                                    ) : (
+                                    ) : selectedProject.isPrivate ? (
                                         <span className="cryst-label dim py-2">Private Enterprise Deployment</span>
-                                    )}
+                                    ) : null}
                                     {selectedProject.githubLink && selectedProject.githubLink !== '#' && (
                                         <a
                                             href={selectedProject.githubLink}
@@ -1116,7 +1120,7 @@ const Home = () => {
                                             rel="noopener noreferrer"
                                             className="pill-btn text-sm"
                                         >
-                                            Source ↗
+                                            GitHub Repository ↗
                                         </a>
                                     )}
                                 </div>
